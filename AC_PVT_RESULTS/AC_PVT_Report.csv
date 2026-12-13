@@ -1,0 +1,11 @@
+Parameter,Unit,Specification,Overall,Min,Max,TT,SS,FF
+DC Gain,V/V,>= 100,PASS,150.14,591.1,437.15,591.1,150.14
+DC Gain,dB,>= 40,PASS,43.53,55.433,52.813,55.433,43.53
+Bandwidth,kHz,-,-,1.2634,25.113,6.5562,1.2634,25.113
+Unity Gain Frequency,MHz,-,-,0.72129,3.7519,2.8524,0.72129,3.7519
+Gain Bandwidth Product,MHz,>= 5,FAIL,0.74682,3.7704,2.8661,0.74682,3.7704
+Phase Margin,deg,>= 60,PASS,85.778,99.149,97.507,85.778,99.149
+Gain Margin,dB,>= 10,UNVERIFIED,N/A,N/A,N/A,N/A,N/A
+Phase Crossing Frequency,MHz,-,-,N/A,N/A,N/A,N/A,N/A
+Falling Unity Gain Crossings,-,-,-,1,1,1,1,1
+Falling -180 Crossings,-,-,-,0,0,0,0,0

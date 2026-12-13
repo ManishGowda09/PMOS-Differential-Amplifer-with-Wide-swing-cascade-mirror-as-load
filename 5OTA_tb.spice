@@ -1,0 +1,116 @@
+** sch_path: /foss/designs/manish/5OTA_tb.sch
+**.subckt 5OTA_tb
+x2 net3 net5 net2 net4 net1 0 5OTA
+I1 net3 net2 {ISS}
+V3 net3 0 {VDDVAL}
+Vin net1 0 dc {VCM} ac 0
+C2 net5 0 {CL}
+Vtest net5 net4 dc 0 ac 1
+**** begin user architecture code
+
+
+.param VDDVAL=1.8
+.param VCM=1
+.param ISS=10u
+.param CL=5p
+.param WDIFF=6.25
+.param LDIFF=5
+.param MDIFF=4
+
+.param WPMIR=8.75
+.param LPMIR=5
+.param MPMIR=4
+
+
+.param WTAIL=15
+.param LTAIL=5
+.param MTAIL=8
+
+.param WREF=5
+.param LREF=5
+.param mref=10
+
+
+
+
+.control
+
+op
+
+echo ======================================
+echo DC_OPERATING_POINT
+echo ======================================
+
+print v(net1) v(net4) v(net5)
+
+
+* net1=vp , net4=vn , net5=vout
+* AC frequency sweep
+
+ac dec 200 1 10G
+
+* Loop gain and phase
+
+let loopgain = -v(net5)/v(net4)
+
+let gain_db = db(loopgain)
+
+let phase_deg = cph(loopgain)*180/pi
+
+* Export frequency response
+
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+
+wrdata ac_bode.dat gain_db phase_deg
+
+echo AC_STABILITY_DATA_END
+
+* Interactive plots
+
+plot gain_db
+plot phase_deg
+
+.endc
+
+
+
+
+.lib /foss/pdks/ciel/sky130/versions/7b70722e33c03fcb5dabcf4d479fb0822d9251c9/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/manish/5OTA.sym # of pins=6
+** sym_path: /foss/designs/manish/5OTA.sym
+** sch_path: /foss/designs/manish/5OTA.sch
+.subckt 5OTA vdd vout Iref vn vp vss
+*.iopin vn
+*.iopin vp
+*.iopin vss
+*.iopin vdd
+*.iopin Iref
+*.iopin vout
+XM1 net1 vp net2 vss sky130_fd_pr__nfet_01v8 L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM4 vout vn net2 vss sky130_fd_pr__nfet_01v8 L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM3 net1 net1 vdd vdd sky130_fd_pr__pfet_01v8_lvt L={LPMIR} W={WPMIR} nf=1 ad='int((1 + 1)/2) * {WPMIR} / 1 * 0.29' as='int((1 + 2)/2) * {WPMIR} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPMIR} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPMIR} / 1 + 0.29)' nrd='0.29 / {WPMIR} ' nrs='0.29 / {WPMIR} '
++ sa=0 sb=0 sd=0 mult={MPMIR} m={MPMIR}
+XM2 vout net1 vdd vdd sky130_fd_pr__pfet_01v8_lvt L={LPMIR} W={WPMIR} nf=1 ad='int((1 + 1)/2) * {WPMIR} / 1 * 0.29' as='int((1 + 2)/2) * {WPMIR} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WPMIR} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WPMIR} / 1 + 0.29)' nrd='0.29 / {WPMIR} ' nrs='0.29 / {WPMIR} '
++ sa=0 sb=0 sd=0 mult={MPMIR} m={MPMIR}
+XM5 net2 Iref vss vss sky130_fd_pr__nfet_01v8 L={LTAIL} W={WTAIL} nf=1 ad='int((1 + 1)/2) * {WTAIL} / 1 * 0.29' as='int((1 + 2)/2) * {WTAIL} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WTAIL} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WTAIL} / 1 + 0.29)' nrd='0.29 / {WTAIL} ' nrs='0.29 / {WTAIL} '
++ sa=0 sb=0 sd=0 mult={MTAIL} m={MTAIL}
+XM6 Iref Iref vss vss sky130_fd_pr__nfet_01v8 L={LREF} W={WREF} nf=1 ad='int((1 + 1)/2) * {WREF} / 1 * 0.29' as='int((1 + 2)/2) * {WREF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WREF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WREF} / 1 + 0.29)' nrd='0.29 / {WREF} ' nrs='0.29 / {WREF} ' sa=0
++ sb=0 sd=0 mult={mref} m={mref}
+.ends
+
+.end

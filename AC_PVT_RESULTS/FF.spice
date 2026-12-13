@@ -1,0 +1,115 @@
+** sch_path: /foss/designs/manish/Mini_project_tb.sch
+**.subckt Mini_project_tb
+x2 net5 net4 net2 net3 net1 0 Mini_project
+C2 net1 0 {CL}
+V5 net2 0 dc {VCM} ac 0
+V7 net4 0 {VB}
+V8 net5 0 {VDDVAL}
+Vtest net1 net3 dc 0 ac 1
+**** begin user architecture code
+
+
+.param VDDVAL=1.98
+.param VB=1.305
+.param VCM=0.60
+.param CL=1p
+
+.param WDIFF=4.5
+.param LDIFF=10
+.param MDIFF=1
+
+.param WCAS=15
+.param LCAS=5
+.param MCAS=1
+
+
+.param WTAIL=11
+.param LTAIL=10
+.param MTAIL=20
+
+.param WDIO=3.75
+.param LDIO=5
+.param MDIO=1
+
+
+
+
+.lib /foss/pdks/ciel/sky130/versions/7b70722e33c03fcb5dabcf4d479fb0822d9251c9/sky130A/libs.tech/ngspice/sky130.lib.spice ff
+.temp 125
+
+
+
+
+.control
+op
+echo ======================================
+echo DC_OPERATING_POINT
+echo ======================================
+print v(net2) v(net3) v(net1)
+
+* Unity feedback: Vout should sit close to Vp
+let vout_error = v(net1) - v(net2)
+print vout_error
+
+ac dec 200 1 10G
+
+* Loop gain by single-voltage injection (Vtest between vout and vn)
+let loopgain = -v(net1)/v(net3)
+
+let gain_db = db(loopgain)
+
+let phase_deg = cph(loopgain)*180/pi
+
+* Export frequency response
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+wrdata AC_PVT_RESULTS/FF_bode.dat gain_db phase_deg
+
+echo AC_STABILITY_DATA_END
+quit
+
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/manish/Mini_project.sym # of pins=6
+** sym_path: /foss/designs/manish/Mini_project.sym
+** sch_path: /foss/designs/manish/Mini_project.sch
+.subckt Mini_project Vdd Vb Vp Vn Vout Vss
+*.iopin Vdd
+*.iopin Vb
+*.iopin Vp
+*.iopin Vn
+*.iopin Vout
+*.iopin Vss
+XM2 net3 Vp net4 Vdd sky130_fd_pr__pfet_01v8_lvt L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM3 Vout Vn net4 Vdd sky130_fd_pr__pfet_01v8_lvt L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM4 net3 net5 net1 Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM5 Vout net5 net2 Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM6 net1 net3 Vss Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM7 net2 net3 Vss Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM8 net5 net5 Vss Vss sky130_fd_pr__nfet_01v8 L={LDIO} W={WDIO} nf=1 ad='int((1 + 1)/2) * {WDIO} / 1 * 0.29' as='int((1 + 2)/2) * {WDIO} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIO} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIO} / 1 + 0.29)' nrd='0.29 / {WDIO} ' nrs='0.29 / {WDIO} ' sa=0
++ sb=0 sd=0 mult={MDIO} m={MDIO}
+R1 Vdd net5 80K
+XM1 net4 Vb Vdd Vdd sky130_fd_pr__pfet_01v8_lvt L={LTAIL} W={WTAIL} nf=1 ad='int((1 + 1)/2) * {WTAIL} / 1 * 0.29' as='int((1 + 2)/2) * {WTAIL} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WTAIL} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WTAIL} / 1 + 0.29)' nrd='0.29 / {WTAIL} ' nrs='0.29 / {WTAIL} '
++ sa=0 sb=0 sd=0 mult={MTAIL} m={MTAIL}
+.ends
+
+.end

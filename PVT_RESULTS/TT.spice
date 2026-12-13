@@ -1,0 +1,439 @@
+** sch_path: /foss/designs/manish/Mini_project_tb.sch
+**.subckt Mini_project_tb
+x1 net5 net4 net2 net3 net1 0 Mini_project
+C1 net1 0 {CL}
+V2 net2 0 sin({VCM} 3m 1k) ac 0.5
+V1 net3 0 sin({VCM} -3m 1k) ac -0.5
+V3 net4 0 {VB}
+V4 net5 0 {VDDVAL}
+**** begin user architecture code
+
+
+
+* ---------- Test hardware for the Io vs Vo sweep ----------
+* Vsw = 0 -> switch open (output untouched by Vtest)
+* Vsw = 1 -> switch closed (Vtest forces the output node net1)
+S1 net1 ntest ctrl 0 swmod
+Vsw ctrl 0 dc 0
+Vtest ntest 0 dc 0
+.model swmod sw(vt=0.5 vh=0.1 ron=1m roff=1e12)
+
+.control
+
+op
+
+* Devices:
+*   M1 = Tail M1 (PMOS LVT)
+*   M2 = Differential Pair M2 (PMOS LVT)
+*   M3 = Differential Pair M3 (PMOS LVT)
+*   M4 = Current Mirror M4 (NMOS)
+*   M5 = Current Mirror M5 (NMOS)
+*   M6 = Cascode Current Mirror M6 (NMOS)
+*   M7 = Cascode Current Mirror M7 (NMOS)
+*   M8 = Bias Transistor M8 (NMOS)
+
+* ======================================
+* Drain currents
+* ======================================
+
+let id1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[id])
+let id2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[id])
+let id3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[id])
+let id4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[id])
+let id5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[id])
+let id6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[id])
+let id7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[id])
+let id8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[id])
+
+* ======================================
+* Gate-source voltages
+* ======================================
+
+let vgs1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[vgs])
+let vgs2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[vgs])
+let vgs3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[vgs])
+let vgs4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[vgs])
+let vgs5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[vgs])
+let vgs6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[vgs])
+let vgs7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[vgs])
+let vgs8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[vgs])
+
+* ======================================
+* Threshold voltages
+* ======================================
+
+let vth1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[vth])
+let vth2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[vth])
+let vth3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[vth])
+let vth4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[vth])
+let vth5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[vth])
+let vth6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[vth])
+let vth7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[vth])
+let vth8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[vth])
+
+* ======================================
+* Drain-source voltages
+* ======================================
+
+let vds1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[vds])
+let vds2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[vds])
+let vds3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[vds])
+let vds4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[vds])
+let vds5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[vds])
+let vds6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[vds])
+let vds7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[vds])
+let vds8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[vds])
+
+* ======================================
+* Saturation voltages
+* ======================================
+
+let vsat1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[vdsat])
+let vsat2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[vdsat])
+let vsat3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[vdsat])
+let vsat4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[vdsat])
+let vsat5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[vdsat])
+let vsat6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[vdsat])
+let vsat7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[vdsat])
+let vsat8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[vdsat])
+
+* ======================================
+* Transconductances
+* ======================================
+
+let gm1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[gm])
+let gm2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[gm])
+let gm3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[gm])
+let gm4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[gm])
+let gm5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[gm])
+let gm6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[gm])
+let gm7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[gm])
+let gm8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[gm])
+
+* ======================================
+* Output conductances
+* ======================================
+
+let gds1 = @m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[gds]
+let gds2 = @m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[gds]
+let gds3 = @m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[gds]
+let gds4 = @m.x1.xm4.msky130_fd_pr__nfet_01v8[gds]
+let gds5 = @m.x1.xm5.msky130_fd_pr__nfet_01v8[gds]
+let gds6 = @m.x1.xm6.msky130_fd_pr__nfet_01v8[gds]
+let gds7 = @m.x1.xm7.msky130_fd_pr__nfet_01v8[gds]
+let gds8 = @m.x1.xm8.msky130_fd_pr__nfet_01v8[gds]
+
+* ======================================
+* Body transconductances
+* ======================================
+
+let gmb1 = abs(@m.x1.xm1.msky130_fd_pr__pfet_01v8_lvt[gmbs])
+let gmb2 = abs(@m.x1.xm2.msky130_fd_pr__pfet_01v8_lvt[gmbs])
+let gmb3 = abs(@m.x1.xm3.msky130_fd_pr__pfet_01v8_lvt[gmbs])
+let gmb4 = abs(@m.x1.xm4.msky130_fd_pr__nfet_01v8[gmbs])
+let gmb5 = abs(@m.x1.xm5.msky130_fd_pr__nfet_01v8[gmbs])
+let gmb6 = abs(@m.x1.xm6.msky130_fd_pr__nfet_01v8[gmbs])
+let gmb7 = abs(@m.x1.xm7.msky130_fd_pr__nfet_01v8[gmbs])
+let gmb8 = abs(@m.x1.xm8.msky130_fd_pr__nfet_01v8[gmbs])
+
+* ======================================
+* Overdrive voltages
+* ======================================
+
+let vov1 = vgs1-vth1
+let vov2 = vgs2-vth2
+let vov3 = vgs3-vth3
+let vov4 = vgs4-vth4
+let vov5 = vgs5-vth5
+let vov6 = vgs6-vth6
+let vov7 = vgs7-vth7
+let vov8 = vgs8-vth8
+
+* ======================================
+* Saturation margins
+* ======================================
+
+let margin1 = vds1-vsat1
+let margin2 = vds2-vsat2
+let margin3 = vds3-vsat3
+let margin4 = vds4-vsat4
+let margin5 = vds5-vsat5
+let margin6 = vds6-vsat6
+let margin7 = vds7-vsat7
+let margin8 = vds8-vsat8
+
+* ======================================
+* Region of operation
+* 0 = Cutoff or subthreshold
+* 1 = Triode
+* 2 = Saturation
+* ======================================
+
+let region1 = (vov1 gt 0)*(1+(margin1 ge 0))
+let region2 = (vov2 gt 0)*(1+(margin2 ge 0))
+let region3 = (vov3 gt 0)*(1+(margin3 ge 0))
+let region4 = (vov4 gt 0)*(1+(margin4 ge 0))
+let region5 = (vov5 gt 0)*(1+(margin5 ge 0))
+let region6 = (vov6 gt 0)*(1+(margin6 ge 0))
+let region7 = (vov7 gt 0)*(1+(margin7 ge 0))
+let region8 = (vov8 gt 0)*(1+(margin8 ge 0))
+
+* ======================================
+* Output resistances
+* ======================================
+
+let ro1 = 1/gds1
+let ro2 = 1/gds2
+let ro3 = 1/gds3
+let ro4 = 1/gds4
+let ro5 = 1/gds5
+let ro6 = 1/gds6
+let ro7 = 1/gds7
+let ro8 = 1/gds8
+
+* ======================================
+* gm/ID
+* ======================================
+
+let gmid1 = gm1/id1
+let gmid2 = gm2/id2
+let gmid3 = gm3/id3
+let gmid4 = gm4/id4
+let gmid5 = gm5/id5
+let gmid6 = gm6/id6
+let gmid7 = gm7/id7
+let gmid8 = gm8/id8
+
+* ======================================
+* Intrinsic gains
+* ======================================
+
+let gain1 = gm1/gds1
+let gain2 = gm2/gds2
+let gain3 = gm3/gds3
+let gain4 = gm4/gds4
+let gain5 = gm5/gds5
+let gain6 = gm6/gds6
+let gain7 = gm7/gds7
+let gain8 = gm8/gds8
+
+* ======================================
+* Channel-length modulation (lambda)
+* ======================================
+
+let lambda1 = gds1/id1
+let lambda2 = gds2/id2
+let lambda3 = gds3/id3
+let lambda4 = gds4/id4
+let lambda5 = gds5/id5
+let lambda6 = gds6/id6
+let lambda7 = gds7/id7
+let lambda8 = gds8/id8
+* ======================================
+* Print all important results
+* ======================================
+
+echo ======================================
+echo REGION_OF_OPERATION
+echo 0_SUBTHRESHOLD_1_TRIODE_2_SATURATION
+echo ======================================
+
+print region1 region2 region3 region4
+print region5 region6 region7 region8
+
+echo ======================================
+echo DRAIN_CURRENTS_A
+echo ======================================
+
+print id1 id2 id3 id4 id5 id6 id7 id8
+
+echo ======================================
+echo GATE_SOURCE_VOLTAGES_V
+echo ======================================
+
+print vgs1 vgs2 vgs3 vgs4 vgs5 vgs6 vgs7 vgs8
+
+echo ======================================
+echo THRESHOLD_VOLTAGES_V
+echo ======================================
+
+print vth1 vth2 vth3 vth4 vth5 vth6 vth7 vth8
+
+echo ======================================
+echo OVERDRIVE_VOLTAGES_V
+echo ======================================
+
+print vov1 vov2 vov3 vov4 vov5 vov6 vov7 vov8
+
+echo ======================================
+echo DRAIN_SOURCE_VOLTAGES_V
+echo ======================================
+
+print vds1 vds2 vds3 vds4 vds5 vds6 vds7 vds8
+
+echo ======================================
+echo SATURATION_VOLTAGES_V
+echo ======================================
+
+print vsat1 vsat2 vsat3 vsat4 vsat5 vsat6 vsat7 vsat8
+
+echo ======================================
+echo SATURATION_MARGINS_V
+echo ======================================
+
+print margin1 margin2 margin3 margin4
+print margin5 margin6 margin7 margin8
+
+echo ======================================
+echo TRANSCONDUCTANCES_S
+echo ======================================
+
+print gm1 gm2 gm3 gm4 gm5 gm6 gm7 gm8
+
+echo ======================================
+echo BODY_TRANSCONDUCTANCES_S
+echo ======================================
+
+print gmb1 gmb2 gmb3 gmb4 gmb5 gmb6 gmb7 gmb8
+
+echo ======================================
+echo OUTPUT_CONDUCTANCES_S
+echo ======================================
+
+print gds1 gds2 gds3 gds4 gds5 gds6 gds7 gds8
+
+echo ======================================
+echo OUTPUT_RESISTANCES_OHM
+echo ======================================
+
+print ro1 ro2 ro3 ro4 ro5 ro6 ro7 ro8
+
+echo ======================================
+echo GM_OVER_ID
+echo ======================================
+
+print gmid1 gmid2 gmid3 gmid4
+print gmid5 gmid6 gmid7 gmid8
+
+echo ======================================
+echo INTRINSIC_GAINS
+echo ======================================
+
+print gain1 gain2 gain3 gain4
+print gain5 gain6 gain7 gain8
+
+echo ======================================
+echo CHANNEL_LENGTH_MODULATION_1_PER_V
+echo ======================================
+
+print lambda1 lambda2 lambda3 lambda4
+print lambda5 lambda6 lambda7 lambda8
+
+* ======================================
+* Overall saturation verification
+* ======================================
+
+let all_sat = (region1 = 2)*(region2 = 2)*(region3 = 2)*(region4 = 2)*(region5 = 2)*(region6 = 2)*(region7 = 2)*(region8 = 2)
+
+if all_sat = 1
+    echo ALL_TRANSISTORS_IN_SATURATION
+else
+    echo CHECK_TRANSISTOR_OPERATING_REGIONS
+end
+
+.endc
+
+
+
+
+.param VDDVAL=1.80
+.param VB=1.125
+.param VCM=0.24
+.param CL=1p
+
+.param WDIFF=4.5
+.param LDIFF=10
+.param MDIFF=1
+
+.param WCAS=15
+.param LCAS=5
+.param MCAS=1
+
+
+.param WTAIL=11
+.param LTAIL=10
+.param MTAIL=20
+
+.param WDIO=3.75
+.param LDIO=5
+.param MDIO=1
+
+
+
+
+.lib /foss/pdks/ciel/sky130/versions/7b70722e33c03fcb5dabcf4d479fb0822d9251c9/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+
+
+
+
+.control
+
+let vout_dc = v(net1)
+print vout_dc
+
+let pvt_pass = (region1 = 2)*(region2 = 2)*(region3 = 2)*(region4 = 2)*(region5 = 2)*(region6 = 2)*(region7 = 2)*(region8 = 2)
+
+if pvt_pass = 1
+    echo PVT_PASS
+else
+    echo PVT_FAIL
+end
+
+echo PVT_DATA_END
+quit
+
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  /foss/designs/manish/Mini_project.sym # of pins=6
+** sym_path: /foss/designs/manish/Mini_project.sym
+** sch_path: /foss/designs/manish/Mini_project.sch
+.subckt Mini_project Vdd Vb Vp Vn Vout Vss
+*.iopin Vdd
+*.iopin Vb
+*.iopin Vp
+*.iopin Vn
+*.iopin Vout
+*.iopin Vss
+XM2 net3 Vp net4 Vdd sky130_fd_pr__pfet_01v8_lvt L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM3 Vout Vn net4 Vdd sky130_fd_pr__pfet_01v8_lvt L={LDIFF} W={WDIFF} nf=1 ad='int((1 + 1)/2) * {WDIFF} / 1 * 0.29' as='int((1 + 2)/2) * {WDIFF} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIFF} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIFF} / 1 + 0.29)' nrd='0.29 / {WDIFF} ' nrs='0.29 / {WDIFF} '
++ sa=0 sb=0 sd=0 mult={MDIFF} m={MDIFF}
+XM4 net3 net5 net1 Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM5 Vout net5 net2 Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM6 net1 net3 Vss Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM7 net2 net3 Vss Vss sky130_fd_pr__nfet_01v8 L={LCAS} W={WCAS} nf=1 ad='int((1 + 1)/2) * {WCAS} / 1 * 0.29' as='int((1 + 2)/2) * {WCAS} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WCAS} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WCAS} / 1 + 0.29)' nrd='0.29 / {WCAS} ' nrs='0.29 / {WCAS} ' sa=0
++ sb=0 sd=0 mult={MCAS} m={MCAS}
+XM8 net5 net5 Vss Vss sky130_fd_pr__nfet_01v8 L={LDIO} W={WDIO} nf=1 ad='int((1 + 1)/2) * {WDIO} / 1 * 0.29' as='int((1 + 2)/2) * {WDIO} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WDIO} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WDIO} / 1 + 0.29)' nrd='0.29 / {WDIO} ' nrs='0.29 / {WDIO} ' sa=0
++ sb=0 sd=0 mult={MDIO} m={MDIO}
+R1 Vdd net5 80K
+XM1 net4 Vb Vdd Vdd sky130_fd_pr__pfet_01v8_lvt L={LTAIL} W={WTAIL} nf=1 ad='int((1 + 1)/2) * {WTAIL} / 1 * 0.29' as='int((1 + 2)/2) * {WTAIL} / 1 * 0.29'
++ pd='2*int((1 + 1)/2) * ({WTAIL} / 1 + 0.29)' ps='2*int((1 + 2)/2) * ({WTAIL} / 1 + 0.29)' nrd='0.29 / {WTAIL} ' nrs='0.29 / {WTAIL} '
++ sa=0 sb=0 sd=0 mult={MTAIL} m={MTAIL}
+.ends
+
+.end

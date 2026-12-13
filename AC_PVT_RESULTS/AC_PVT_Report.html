@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>AC Stability PVT Report</title>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    color: #243447;
+    background: white;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+th, td {
+    border: 1px solid #bbc4ce;
+    padding: 9px;
+    text-align: center;
+}
+
+th {
+    background: #35495e;
+    color: white;
+}
+
+td:first-child {
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #f0f3f6;
+}
+
+.PASS {
+    background: #d9ead3;
+    color: #176b24;
+}
+
+.FAIL {
+    background: #f4cccc;
+    color: #a00000;
+}
+
+.UNVERIFIED {
+    background: #fff2cc;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    margin: 25px auto;
+}
+
+</style>
+</head>
+<body>
+
+<h1>AC and Stability PVT Report</h1>
+<h2>Design Parameters</h2>
+<table><tr><th>Parameter</th><th>TT</th><th>SS</th><th>FF</th></tr>
+<tr><td class="">VDDVAL</td><td class="">1.80</td><td class="">1.62</td><td class="">1.98</td></tr>
+<tr><td class="">VB</td><td class="">1.125</td><td class="">0.945</td><td class="">1.305</td></tr>
+<tr><td class="">VCM</td><td class="">0.60</td><td class="">0.60</td><td class="">0.60</td></tr>
+<tr><td class="">CL</td><td class="">1p</td><td class="">1p</td><td class="">1p</td></tr>
+<tr><td class="">WDIFF</td><td class="">4.5</td><td class="">4.5</td><td class="">4.5</td></tr>
+<tr><td class="">LDIFF</td><td class="">10</td><td class="">10</td><td class="">10</td></tr>
+<tr><td class="">MDIFF</td><td class="">1</td><td class="">1</td><td class="">1</td></tr>
+<tr><td class="">WCAS</td><td class="">15</td><td class="">15</td><td class="">15</td></tr>
+<tr><td class="">LCAS</td><td class="">5</td><td class="">5</td><td class="">5</td></tr>
+<tr><td class="">MCAS</td><td class="">1</td><td class="">1</td><td class="">1</td></tr>
+<tr><td class="">WTAIL</td><td class="">11</td><td class="">11</td><td class="">11</td></tr>
+<tr><td class="">LTAIL</td><td class="">10</td><td class="">10</td><td class="">10</td></tr>
+<tr><td class="">MTAIL</td><td class="">20</td><td class="">20</td><td class="">20</td></tr>
+<tr><td class="">WDIO</td><td class="">3.75</td><td class="">3.75</td><td class="">3.75</td></tr>
+<tr><td class="">LDIO</td><td class="">5</td><td class="">5</td><td class="">5</td></tr>
+<tr><td class="">MDIO</td><td class="">1</td><td class="">1</td><td class="">1</td></tr>
+<tr><td class="">TEMPERATURE</td><td class="">27</td><td class="">-40</td><td class="">125</td></tr>
+<tr><td class="">PROCESS</td><td class="">tt</td><td class="">ss</td><td class="">ff</td></tr>
+</table>
+<h2>AC and Stability Results</h2><table><tr><th>Parameter</th><th>Unit</th><th>Specification</th><th>Overall</th><th>Min</th><th>Max</th><th>TT</th><th>SS</th><th>FF</th></tr>
+<tr><td class="">DC Gain</td><td class="">V/V</td><td class="">&gt;= 100</td><td class="PASS">PASS</td><td class="">150.14</td><td class="">591.1</td><td class="PASS">437.15</td><td class="PASS">591.1</td><td class="PASS">150.14</td></tr>
+<tr><td class="">DC Gain</td><td class="">dB</td><td class="">&gt;= 40</td><td class="PASS">PASS</td><td class="">43.53</td><td class="">55.433</td><td class="PASS">52.813</td><td class="PASS">55.433</td><td class="PASS">43.53</td></tr>
+<tr><td class="">Bandwidth</td><td class="">kHz</td><td class="">-</td><td class="-">-</td><td class="">1.2634</td><td class="">25.113</td><td class="-">6.5562</td><td class="-">1.2634</td><td class="-">25.113</td></tr>
+<tr><td class="">Unity Gain Frequency</td><td class="">MHz</td><td class="">-</td><td class="-">-</td><td class="">0.72129</td><td class="">3.7519</td><td class="-">2.8524</td><td class="-">0.72129</td><td class="-">3.7519</td></tr>
+<tr><td class="">Gain Bandwidth Product</td><td class="">MHz</td><td class="">&gt;= 5</td><td class="FAIL">FAIL</td><td class="">0.74682</td><td class="">3.7704</td><td class="FAIL">2.8661</td><td class="FAIL">0.74682</td><td class="FAIL">3.7704</td></tr>
+<tr><td class="">Phase Margin</td><td class="">deg</td><td class="">&gt;= 60</td><td class="PASS">PASS</td><td class="">85.778</td><td class="">99.149</td><td class="PASS">97.507</td><td class="PASS">85.778</td><td class="PASS">99.149</td></tr>
+<tr><td class="">Gain Margin</td><td class="">dB</td><td class="">&gt;= 10</td><td class="UNVERIFIED">UNVERIFIED</td><td class="">N/A</td><td class="">N/A</td><td class="UNVERIFIED">N/A</td><td class="UNVERIFIED">N/A</td><td class="UNVERIFIED">N/A</td></tr>
+<tr><td class="">Phase Crossing Frequency</td><td class="">MHz</td><td class="">-</td><td class="-">-</td><td class="">N/A</td><td class="">N/A</td><td class="-">N/A</td><td class="-">N/A</td><td class="-">N/A</td></tr>
+<tr><td class="">Falling Unity Gain Crossings</td><td class="">-</td><td class="">-</td><td class="-">-</td><td class="">1</td><td class="">1</td><td class="-">1</td><td class="-">1</td><td class="-">1</td></tr>
+<tr><td class="">Falling -180 Crossings</td><td class="">-</td><td class="">-</td><td class="-">-</td><td class="">0</td><td class="">0</td><td class="-">0</td><td class="-">0</td><td class="-">0</td></tr>
+</table>
+
+<p>
+N/A means that the requested measurement
+could not be established within the
+simulated frequency range.
+</p>
+
+<p>
+Gain margin is unverified when no falling
+-180 degree phase crossing is found.
+Multiple crossings require additional
+stability assessment.
+</p>
+
+<p>
+Loop gain is estimated by single-voltage
+injection in unity feedback.
+</p>
+
+<h2>Magnitude Response</h2><img src="Gain_PVT.png"><h2>Phase Response</h2><img src="Phase_PVT.png"></body></html>
